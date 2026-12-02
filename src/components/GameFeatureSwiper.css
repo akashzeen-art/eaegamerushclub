@@ -1,0 +1,337 @@
+.game-swiper-section {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  scroll-snap-align: start;
+  overflow: hidden;
+  background: #140e28;
+  display: flex;
+  flex-direction: column;
+}
+
+.game-swiper-label {
+  position: relative;
+  z-index: 3;
+  padding: calc(var(--header-height) + 0.5rem) 1.5rem 0.25rem;
+  color: #fff;
+  pointer-events: none;
+}
+
+.game-swiper-label span {
+  display: block;
+  text-transform: uppercase;
+  letter-spacing: 0.28em;
+  font-size: 0.72rem;
+  opacity: 0.65;
+  margin-bottom: 0.3rem;
+}
+
+.game-swiper-label h2 {
+  font-size: clamp(1.5rem, 3.4vw, 2.4rem);
+  text-transform: uppercase;
+  letter-spacing: -0.5px;
+  line-height: 1.05;
+  margin: 0;
+  opacity: 1 !important;
+  transform: none !important;
+}
+
+.game-swiper-section .sectionWrapper {
+  width: 100%;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.game-swiper {
+  width: 100%;
+  height: 100%;
+  padding: 18px 16px 36px;
+  overflow: visible;
+}
+
+.game-swiper .parallax-bg {
+  position: absolute;
+  inset: -20% -10%;
+  width: 140%;
+  height: 140%;
+  background:
+    radial-gradient(circle at 20% 30%, rgba(255, 30, 156, 0.28), transparent 45%),
+    radial-gradient(circle at 80% 60%, rgba(38, 73, 255, 0.35), transparent 50%),
+    linear-gradient(160deg, #1a1038 0%, #0c0a18 55%, #1a0f30 100%);
+  background-size: cover;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.game-swiper .swiper-wrapper {
+  align-items: center;
+}
+
+.game-swiper .swiper-slide {
+  position: relative;
+  height: auto;
+  max-height: calc(100vh - var(--header-height) - 110px);
+  display: flex;
+  flex-direction: column;
+  background-color: rgba(80, 70, 110, 0.55);
+  border-radius: 10px;
+  padding: 10px;
+  margin: 0;
+  cursor: grab;
+  user-select: none;
+  overflow: hidden;
+}
+
+.game-swiper .swiper-slide::before,
+.game-swiper .swiper-slide::after {
+  content: "";
+  position: absolute;
+  width: 70px;
+  height: 70px;
+  pointer-events: none;
+  transition: all 0.3s ease;
+  z-index: 2;
+}
+
+.game-swiper .swiper-slide::before {
+  bottom: 0;
+  right: 0;
+  border-bottom: 1px dashed rgba(255, 255, 255, 0.7);
+  border-right: 1px solid rgba(255, 255, 255, 0.7);
+  border-radius: 0 0 10px 0;
+}
+
+.game-swiper .swiper-slide::after {
+  top: 0;
+  left: 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.7);
+  border-left: 1px dashed rgba(255, 255, 255, 0.7);
+  border-radius: 10px 0 0 0;
+}
+
+.game-swiper .swiper-slide:hover {
+  background: linear-gradient(
+    135deg,
+    #ff1e9c99,
+    #ff1fbc99,
+    #f620ff99,
+    #9723ff99,
+    #4125ff99,
+    #2649ff99
+  );
+}
+
+.game-swiper .swiper-slide:hover::before,
+.game-swiper .swiper-slide:hover::after {
+  width: 140px;
+  height: 140px;
+}
+
+.game-swiper .cardPopout {
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.72);
+  border-radius: 8px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  overflow: hidden;
+  border: none;
+  cursor: pointer;
+  text-align: left;
+  color: inherit;
+  font: inherit;
+}
+
+.game-swiper .cardPopout::after {
+  display: none;
+}
+
+.game-swiper .swiper-slide img {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: contain;
+  object-position: center center;
+  background: #0a0814;
+  margin-bottom: 14px;
+  border-radius: 6px;
+  opacity: 1 !important;
+  transform: none !important;
+}
+
+.game-swiper .swiper-slide .title {
+  font-size: clamp(1.15rem, 2vw, 1.7rem);
+  line-height: 1.1;
+  margin: 0;
+  color: #fff;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  opacity: 1 !important;
+  transform: none !important;
+  background: transparent;
+  border-radius: 0;
+}
+
+.game-swiper .swiper-slide .subtitle {
+  font-size: 0.92rem;
+  line-height: 1.25;
+  font-weight: 700;
+  margin: 0 0 10px;
+  color: #bbb;
+  font-style: italic;
+  text-transform: none;
+  letter-spacing: 0;
+  opacity: 1 !important;
+}
+
+.game-swiper .swiper-slide figcaption {
+  display: flex;
+  margin: 0 0 14px;
+  padding-left: 14px;
+  border-left: 1px solid rgba(255, 255, 255, 0.75);
+  width: 100%;
+}
+
+.game-swiper .swiper-slide figcaption p {
+  color: #aaa;
+  margin: 0;
+  font-size: 0.86rem;
+  line-height: 1.45;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  opacity: 1 !important;
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.game-swiper .play-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 10px 16px;
+  background-color: #000;
+  color: #fff;
+  border-radius: 4px;
+  border: none;
+  overflow: hidden;
+  z-index: 1;
+  margin-top: auto;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: color 0.45s ease;
+}
+
+.game-swiper .play-link::after {
+  position: absolute;
+  right: 100%;
+  bottom: 0;
+  width: 100%;
+  height: 100%;
+  background-color: #2649ff;
+  content: "";
+  z-index: -1;
+  transition: right 0.45s ease;
+}
+
+.game-swiper .play-link:hover {
+  color: #000;
+}
+
+.game-swiper .play-link:hover::after {
+  right: 0;
+}
+
+.game-swiper .play-link svg {
+  width: 20px;
+  height: auto;
+  fill: currentColor;
+  transition: margin-left 0.45s ease;
+}
+
+.game-swiper .play-link:hover svg {
+  margin-left: 6px;
+}
+
+.game-swiper-scrollbar {
+  --swiper-scrollbar-bottom: 8px;
+  --swiper-scrollbar-size: 8px;
+  --swiper-scrollbar-bg-color: rgba(255, 255, 255, 0.12);
+  --swiper-scrollbar-drag-bg-color: rgba(255, 255, 255, 0.55);
+}
+
+@media (max-width: 768px) {
+  .game-swiper-section {
+    height: 100vh;
+  }
+
+  .game-swiper-label {
+    padding: calc(var(--header-height) + 0.35rem) 1rem 0;
+  }
+
+  .game-swiper {
+    padding: 10px 14px 30px;
+    overflow: visible;
+  }
+
+  .game-swiper .parallax-bg {
+    width: 220%;
+    left: -40%;
+  }
+
+  .game-swiper .swiper-slide {
+    max-height: calc(100vh - var(--header-height) - 90px);
+    overflow: visible;
+  }
+
+  .game-swiper .cardPopout {
+    padding: 10px;
+    overflow: visible;
+    /* Kill parallax scale that zooms thumbs and clips art text */
+    transform: none !important;
+  }
+
+  .game-swiper .swiper-slide img {
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    aspect-ratio: 1 / 1;
+    object-fit: contain;
+    object-position: center center;
+    background: #0a0814;
+    transform: none !important;
+  }
+
+  .game-swiper .swiper-slide .title {
+    transform: none !important;
+    font-size: clamp(0.95rem, 4.2vw, 1.25rem);
+    max-width: 100%;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+
+  .game-swiper .swiper-slide figcaption p {
+    -webkit-line-clamp: 2;
+  }
+}
+
+@media (max-height: 560px) {
+  .game-swiper .swiper-slide figcaption p {
+    -webkit-line-clamp: 1;
+  }
+}
+
+@media (max-height: 500px) {
+  .game-swiper .swiper-slide figcaption {
+    display: none;
+  }
+}
